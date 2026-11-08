@@ -260,7 +260,7 @@ pages["index.html"] = (root = "") => {
   const visible = PRODUCTS;
   const body = `
 <section class="hero" style="padding:0">
-  <img class="hero-img" src="${root}assets/hero.jpg" alt="A black heavyweight tee hanging in a dim print studio">
+  <img class="hero-img" src="${root}assets/hero.jpg" alt="Two models wearing B.S.S screen-printed streetwear tees">
   <div class="reg" style="top:120px;right:60px"></div>
   <div class="hero-inner" style="padding:0 28px 64px">
     <div class="hero-kicker">Screen-printed in Accra</div>

@@ -160,6 +160,7 @@ body::after {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   filter: contrast(1.08) saturate(.85);
   transform: scale(1.06);
   animation: settle 2.4s var(--ease) forwards;
