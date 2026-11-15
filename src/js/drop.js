@@ -25,7 +25,7 @@
       var colourOpts = p.colors.map(function (c) { return '<option value="' + esc(c.name) + '">' + esc(c.name) + '</option>'; }).join("");
       var sizeOpts = p.sizes.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join("");
       return '<article class="card" style="display:flex;flex-direction:column;gap:14px">' +
-        '<div class="card-media" style="aspect-ratio:4/5;border:1px solid var(--line);background:var(--ink-2)">' +
+        '<div class="card-media" style="aspect-ratio:4/5;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--ink-2)">' +
           '<img src="' + API + '/image/' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">' +
         '</div>' +
         '<div class="card-meta"><span class="card-name">' + esc(p.name) + '</span><span class="card-price">' + cedi(p.price) + '</span></div>' +

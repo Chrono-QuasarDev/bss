@@ -230,7 +230,7 @@ function renderUpcomingDropTeasers(root) {
   const msg = `Hi B.S.S, I want early access to the ${DROP.name}.`;
   return `
 <div class="drop-teaser-wrap">
-  <div class="drop-teaser card" style="border: 2px solid var(--signal); background: var(--ink-2); padding: 36px 32px; display: flex; flex-direction: column; gap: 14px;">
+  <div class="drop-teaser card" style="border: 2px solid var(--signal); border-radius: 14px; background: var(--ink-2); padding: 36px 32px; display: flex; flex-direction: column; gap: 14px;">
     <div class="crumbs-line" style="color:var(--signal);font-weight:600;letter-spacing:.2em;text-transform:uppercase;">Early Access</div>
     <h2 class="teaser-title" style="font-family:var(--display);font-size:clamp(26px,4vw,40px);line-height:1.18;letter-spacing:0.035em;text-transform:uppercase;">${DROP.name} — Dropping ${formatMonthDay(DROP.date)}</h2>
     <div class="teaser-price" style="font-size:16px;color:var(--paper-dim);">Early access fee: ${cedi(DROP.price)} (credited to your order)</div>
@@ -259,10 +259,10 @@ const pages = {};
 pages["index.html"] = (root = "") => {
   const visible = PRODUCTS;
   const body = `
-<section class="hero" style="padding:0">
-  <img class="hero-img" src="${root}assets/hero.jpg" alt="Two models wearing B.S.S screen-printed streetwear tees">
+<section class="hero">
+  <img class="hero-img" src="${root}assets/hero.jpg" alt="Model wearing a green plaid shirt with a white screen-printed wing graphic on the back">
   <div class="reg" style="top:120px;right:60px"></div>
-  <div class="hero-inner" style="padding:0 28px 64px">
+  <div class="hero-inner">
     <div class="hero-kicker">Screen-printed in Accra</div>
     <h1 class="hero-title">Local <span class="outline">Soul,</span><br><span class="signal">Global</span> Vision</h1>
     <p class="hero-sub">Heavyweight tees and hoodies, printed one colour at a time. Order in minutes on WhatsApp.</p>
