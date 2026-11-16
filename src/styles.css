@@ -18,7 +18,7 @@
   --scrim-bg: rgba(20, 26, 22, 0.55);
   --grain-opacity: 0.04;
   --manifesto-accent: #35d07f;   /* bright emerald for the dark band (light theme) */
-  --tile: #171512;               /* fixed dark studio panel for artwork tiles */
+  --tile: radial-gradient(ellipse at 50% 38%, #f8f5ee 0%, #ede6d8 55%, #ded5c4 100%); /* editorial studio canvas */
   --mark-line: rgba(20, 26, 22, 0.32);  /* footer wordmark stroke (light theme) */
   --display: "Anton", "Arial Black", "Helvetica Neue", Impact, sans-serif;
   --text: "Archivo", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
@@ -36,12 +36,12 @@
     --plate: #3b82f6;          /* Electric plate blue accent */
     --plate-hover: #2563eb;
     --line: rgba(246, 243, 235, 0.12); /* Subtle cream hairline border */
-    --hero-gradient: --hero-gradient: linear-gradient(180deg, rgba(10, 10, 8, 0.55) 0%, rgba(10, 10, 8, 0.12) 32%, rgba(10, 10, 8, 0.32) 58%, rgba(10, 10, 8, 0.82) 100%);
+    --hero-gradient: linear-gradient(180deg, rgba(10, 10, 8, 0.55) 0%, rgba(10, 10, 8, 0.12) 32%, rgba(10, 10, 8, 0.32) 58%, rgba(10, 10, 8, 0.82) 100%);
     --toolbar-bg: rgba(13, 18, 15, 0.92);
     --scrim-bg: rgba(0, 0, 0, 0.65);
     --grain-opacity: 0.06;
     --manifesto-accent: #0e774c;   /* dark emerald for the cream band (dark theme) */
-    --tile: #171512;               /* fixed dark studio panel for artwork tiles */
+    --tile: radial-gradient(ellipse at 50% 38%, #f7f3eb 0%, #eae3d4 55%, #ded5c4 100%); /* editorial studio canvas */
     --mark-line: rgba(246, 243, 235, 0.26);  /* footer wordmark stroke (dark theme) */
   }
 }
@@ -56,12 +56,12 @@
   --plate: #3b82f6;
   --plate-hover: #2563eb;
   --line: rgba(246, 243, 235, 0.12);
-  --hero-gradient: --hero-gradient: linear-gradient(180deg, rgba(10, 10, 8, 0.55) 0%, rgba(10, 10, 8, 0.12) 32%, rgba(10, 10, 8, 0.32) 58%, rgba(10, 10, 8, 0.82) 100%);
+  --hero-gradient: linear-gradient(180deg, rgba(10, 10, 8, 0.55) 0%, rgba(10, 10, 8, 0.12) 32%, rgba(10, 10, 8, 0.32) 58%, rgba(10, 10, 8, 0.82) 100%);
   --toolbar-bg: rgba(13, 18, 15, 0.92);
   --scrim-bg: rgba(0, 0, 0, 0.65);
   --grain-opacity: 0.06;
   --manifesto-accent: #0e774c;   /* dark emerald for the cream band (dark theme) */
-  --tile: #171512;               /* fixed dark studio panel for artwork tiles */
+  --tile: radial-gradient(ellipse at 50% 38%, #f7f3eb 0%, #eae3d4 55%, #ded5c4 100%); /* editorial studio canvas */
   --mark-line: rgba(246, 243, 235, 0.26);  /* footer wordmark stroke (dark theme) */
 }
 
@@ -305,8 +305,9 @@ section[id] { scroll-margin-top: 80px; }
 }
 .card-media .shirt svg {
   width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(20, 24, 20, 0.22)) drop-shadow(0 4px 8px rgba(20, 24, 20, 0.12));
 }
-.card:hover .card-media .shirt { transform: scale(1.04); }
+.card:hover .card-media .shirt { transform: scale(1.05) translateY(-2px); }
 .card-tag {
   position: absolute; top: 12px; left: 12px;
   font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
@@ -431,7 +432,21 @@ section[id] { scroll-margin-top: 80px; }
   display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center;
   padding: 16px 0; border-bottom: 1px solid var(--line);
 }
-.line .thumb { width: 64px; height: 80px; background: var(--tile); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.line .thumb {
+  width: 64px; height: 80px;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.line .thumb svg {
+  width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(20, 24, 20, 0.2));
+}
 .line h4 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; line-height: 1.25; }
 .line small { color: var(--paper-dim); font-size: 13px; }
 .qty { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; }
@@ -468,7 +483,11 @@ section[id] { scroll-margin-top: 80px; }
   padding: 28px;
   box-sizing: border-box;
 }
-.pdp-gallery img { width: 100%; height: 100%; object-fit: contain; }
+.pdp-gallery img,
+.pdp-gallery svg {
+  width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 20px 32px rgba(20, 24, 20, 0.24)) drop-shadow(0 6px 12px rgba(20, 24, 20, 0.14));
+}
 .pdp-info { padding: 24px 0; display: flex; flex-direction: column; gap: 22px; }
 .crumbs { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--paper-dim); }
 .pdp-name { font-family: var(--display); font-size: clamp(40px, 5vw, 76px); line-height: 1.08; text-transform: uppercase; letter-spacing: 0.035em; }
